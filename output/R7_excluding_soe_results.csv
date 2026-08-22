@@ -1,0 +1,3 @@
+model,controls_used,formula,coefficient,std_error_cluster_firm,t_value,p_value,n_obs,n_firms,significant_at_5pct,baseline_coefficient,baseline_p_value,baseline_n_obs,n_obs_change,same_direction_as_baseline,significance_preserved_at_5pct
+full_sample,"capital_intensity, export_share, soe",log_tfp ~ digital + capital_intensity + export_share + soe + C(firm_id) + C(year),0.12091953763494445,0.0047250064847687125,25.591401413888942,1.9017439678794813e-144,3240,360,True,,,,,,
+excluding_soe,"capital_intensity, export_share",log_tfp ~ digital + capital_intensity + export_share + C(firm_id) + C(year),0.12243354312040729,0.005320602586463951,23.011217457189577,3.5992971911781285e-117,2655,295,True,0.12091953763494445,1.9017439678794813e-144,3240.0,-585.0,True,True
