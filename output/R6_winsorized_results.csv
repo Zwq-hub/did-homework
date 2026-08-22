@@ -1,0 +1,3 @@
+model,outcome,coefficient,std_error_cluster_firm,t_value,p_value,n_obs,significant_at_5pct,baseline_coefficient,baseline_p_value,same_direction_as_baseline,significance_preserved_at_5pct,winsor_lower_bound,winsor_upper_bound
+baseline,log_tfp,0.12091953763494445,0.0047250064847687125,25.591401413888942,1.9017439678794813e-144,3240,True,,,,,1.079695730678701,2.519094957384186
+winsor_1pct,log_tfp_winsor1,0.11698698783246281,0.005235783947299698,22.343738590053484,1.389164595179248e-110,3240,True,0.12091953763494445,1.9017439678794813e-144,True,True,1.079695730678701,2.519094957384186
