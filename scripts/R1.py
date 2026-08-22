@@ -222,17 +222,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-# =========方案一：终端输出可直接复制回填的MD片段=========
-print("\n" + "="*60)
-print("👉【复制下面全部内容，粘贴替换R1.md中____占位区域】")
-print("="*60)
-print(f"- 联合F检验值：{f_stat:.4f}")
-print(f"- P值：{p_val:.4f}")
-print(f"- 样本观测数：{n_obs}")
 
-if p_val < 0.05:
-    trend_conclusion = "拒绝平行趋势假设，事前存在显著趋势"
-else:
-    trend_conclusion = "不能拒绝平行趋势假设，满足事前平行趋势"
-print(f"- 平行趋势判定：{trend_conclusion}")
-print("="*60 + "\n")
+
+
