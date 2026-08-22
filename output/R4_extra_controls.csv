@@ -1,0 +1,2 @@
+model,controls,coefficient,std_error_cluster_firm,t_value,p_value,n_obs,significant_at_5pct,baseline_coefficient,baseline_p_value,same_direction_as_baseline,significance_preserved_at_5pct
+extra_controls_firm_size,"capital_intensity, export_share, soe, firm_size",0.12082199884789799,0.004808140936310665,25.128630888387793,2.4203353435130417e-139,3240,True,0.12091953763494445,1.9017439678794813e-144,True,True

@@ -1,0 +1,2 @@
+model,controls,coefficient,std_error_cluster_firm,t_value,p_value,n_obs,significant_at_5pct,baseline_coefficient,baseline_p_value,same_direction_as_baseline,significance_preserved_at_5pct
+no_controls,none,0.12090781534821073,0.004723578008173582,25.596658960430915,1.661971818220019e-144,3240,True,0.12091953763494445,1.9017439678794813e-144,True,True
