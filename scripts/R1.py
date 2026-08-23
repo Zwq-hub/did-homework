@@ -38,6 +38,10 @@ def load_data() -> pd.DataFrame:
     if missing_columns:
         missing = ", ".join(sorted(missing_columns))
         raise ValueError(f"Required columns are missing from the data: {missing}")
+
+    data = data.dropna(subset=sorted(REQUIRED_COLUMNS)).copy()
+    if data.empty:
+        raise ValueError("No complete observations remain after removing missing values.")
     return data
 
 
@@ -205,6 +209,24 @@ def print_report(
         print("处理前趋势存在差异风险")
     else:
         print("未发现处理前趋势存在统计显著差异")
+    print(f"本项检验判定：{'通过' if pretrend_flat else '警示'}")
+    print("方案一输出（可直接复制回填 R1.md）：")
+    print(f"处理前系数联合检验 F = {f_statistic:.6f}")
+    print(f"处理前系数联合检验 p = {p_value:.6f}")
+    print(f"样本观测数量 N = {n_obs}")
+    print(f"事件研究图处理前是否平坦：{'是' if pretrend_flat else '否'}")
+    if pretrend_flat:
+        print("未发现处理前趋势存在统计显著差异")
+    else:
+        print("处理前趋势存在差异风险")
+    print(
+        "- 符合预期 / 异常之处："
+        f"{'通过：未发现处理前趋势存在统计显著差异。' if pretrend_flat else '警示：处理前趋势存在差异风险。'}"
+    )
+    print(
+        "- 如果异常，可能原因是什么？下一步怎么改："
+        "若处理前联合检验 p<0.05，应检查处理组选择、处理时点设定和模型规格。"
+    )
     print(f"CSV 输出：{EVENT_RESULTS_FILE.relative_to(ROOT)}")
     print(f"联合检验 CSV：{JOINT_TEST_FILE.relative_to(ROOT)}")
     print(f"PNG 输出：{FIGURE_FILE.relative_to(ROOT)}")
