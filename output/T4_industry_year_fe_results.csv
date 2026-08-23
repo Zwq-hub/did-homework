@@ -1,0 +1,3 @@
+model,specification,coefficient,std_error_cluster_firm,t_value,p_value,ci_low,ci_high,n_obs,n_firms,significant_at_5pct,baseline_coefficient,baseline_p_value,coefficient_difference_from_baseline,same_direction_as_baseline,significance_preserved_at_5pct
+baseline,firm FE + year FE,0.12091953763494445,0.0047250064847687125,25.591401413888942,1.9017439678794813e-144,0.11165852492479778,0.13018055034509113,3240,360,True,,,,,
+industry_year_fe,firm FE + year FE + industry-by-year FE,0.1206093418878571,0.004709443935586507,25.61010249564349,1.1773678490169428e-144,0.11137883177410755,0.12983985200160666,3240,360,True,0.12091953763494445,1.9017439678794813e-144,-0.00031019574708734954,True,True
