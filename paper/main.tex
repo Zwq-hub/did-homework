@@ -30,9 +30,13 @@ The synthetic panel follows firms from 2016 to 2024. Treated firms adopt digital
 
 where $\alpha_i$ denotes firm fixed effects, $\lambda_t$ denotes year fixed effects, and $X_{it}$ includes capital intensity, export share, and ownership controls. Standard errors are clustered at the firm level.
 
-\section{Identification Checks}
-
-The workflow produces a pre-treatment parallel-trend figure and a placebo test that assigns a fake treatment date in the pre-period. These diagnostics are not proof of identification, but they are useful first checks before interpreting the DID coefficient.
+\subsection{Pre-treatment Trend Check}
+The joint test of the three pre-treatment event-study coefficients gives
+$F=0.492261$ and $p=0.687866$ with $N=3{,}240$. The individual pre-treatment
+$p$-values are $0.733356$, $0.665228$, and $0.244528$. These results do not reject
+zero pre-treatment coefficients in this simulated sample. They provide supportive
+pre-trend evidence, but they do not prove the parallel-trends assumption or rule
+out all time-varying confounding.
 
 \begin{figure}[htbp]
 \centering
@@ -49,7 +53,12 @@ The Matlab component formalizes a compact mechanism. A firm chooses digital inte
 g(x, m) = \phi x + \lambda m x - \frac{1}{2}\psi x^2 - c,
 \end{equation}
 
-where $m$ is managerial capability, $\phi$ is the baseline productivity return to digital adoption, $\psi$ captures convex implementation costs, and $c$ is a fixed adoption cost. The script calibrates $\phi$ so that the model-implied average gain is close to the simulated DID estimate.
+where $m$ is managerial capability, $\phi$ is the baseline productivity return to digital adoption, $\psi$ captures convex implementation costs, and $c$ is a fixed adoption cost. The theoretical expression provides a conceptual channel through which managerial
+capability could complement digital intensity. It is not a direct validation of the
+mechanism. In the corresponding interaction specification, the coefficient on
+$Digital_{it}\times managerial\_capability_{it}$ is $0.002528$ with $p=0.532185$.
+Thus, the simulated evidence is directionally compatible with complementarity but
+is insufficient to establish a statistically supported mechanism.
 
 \begin{figure}[htbp]
 \centering
@@ -58,9 +67,118 @@ where $m$ is managerial capability, $\phi$ is the baseline productivity return t
 \label{fig:theory-model}
 \end{figure}
 
-\section{Draft Result Summary}
+\subsection{Baseline Estimate}
+Using the synthetic firm panel, the baseline two-way fixed-effects DID estimate on
+$\log(TFP)$ is $\hat{\tau}=0.120920$, with a firm-clustered standard error of
+$0.004725$, $p<0.001$, and $N=3{,}240$. The corresponding Stata and Python output
+files report the same coefficient to the displayed precision. This estimate is a
+statistical result from the simulated design and should not be interpreted as a
+causal effect for real firms or policies.
 
-In the synthetic data, digital transformation is associated with higher log productivity after adoption. The event-study output is designed to show small pre-treatment differences and growing post-adoption gains. The placebo test checks whether a fake pre-period treatment generates a similar effect. Because all data are simulated, the estimate should be read only as a workflow demonstration, not as a substantive claim about real-world digital transformation.
+\section{Robustness Checks}
+
+We evaluate the baseline estimate using pre-trend, placebo, outcome, control-set,
+clustering, outlier, sample, treatment-measurement, heterogeneity, mechanism, and
+industry-by-year fixed-effect checks. All results below are generated from the
+synthetic firm panel.
+
+\subsection{Summary of Robustness Results}
+The R1 pre-trend check is classified as \emph{pass}: the joint pre-treatment test
+has $F=0.492261$ and $p=0.687866$. The R3 outcome replacement, R4 control-set,
+R5 clustering-level, R6 one-percent winsorization, R7 exclusion of state-owned
+enterprises, T1 continuous treatment intensity, T2 size-group estimates, and T4
+industry-by-year fixed-effect checks are also classified as \emph{pass} under the
+reported five-percent criterion. Their core estimates remain positive and
+statistically significant in the reported specifications.
+
+The R2 placebo check is classified as \emph{warning}, not pass. Across 500
+permutations, the placebo coefficient has mean $-0.000052$ and standard deviation
+$0.008009$; the real estimate is at the 100th empirical percentile and the two-sided
+permutation $p$-value is $0.001996$. This result does not support an explanation
+based solely on random treatment assignment, but it does not by itself establish
+causal identification.
+
+The T3 mechanism check is also classified as \emph{warning}. The coefficient on
+the digital-transformation by managerial-capability interaction is $0.002528$ with
+$p=0.532185$ and a 95 percent confidence interval of $[-0.005404,0.010460]$.
+The positive point estimate is directionally consistent with complementarity, but
+the statistical evidence is insufficient to claim that mechanism.
+
+\subsection{Robustness Details}
+Replacing the outcome with labor productivity gives a coefficient of $0.912486$
+with $p<0.001$ and $N=3{,}240$; its scale is not directly comparable with the
+baseline log-productivity coefficient. Removing controls gives $0.120908$, while
+adding the extra controls gives $0.120822$; both remain significant at five percent.
+Firm-level and industry-level clustering give the same displayed coefficient,
+$0.120920$, with 360 and 4 clusters respectively. Because the industry clustering
+uses only four clusters, small-cluster inference remains a limitation.
+
+One-percent winsorization gives $0.116987$ with $p<0.001$. Excluding state-owned
+enterprises gives $0.122434$ with $N=2{,}655$, compared with $N=3{,}240$ in the full
+sample. The continuous treatment-intensity interaction is $0.087887$ with
+$p<0.001$, and both large and small firms have positive significant estimates,
+$0.120154$ and $0.122708$, respectively. These group estimates are descriptive:
+no formal between-group coefficient test is reported in the available output.
+Finally, adding industry-by-year fixed effects gives $0.120609$ with $p<0.001$,
+compared with the baseline $0.120920$.
+
+The detailed numerical sources are `output/R1_pretrend_joint_test.csv`,
+`output/R2_placebo_summary.csv`, `output/R3_outcome_replacement_results.csv`,
+`output/R4_no_controls.csv`, `output/R4_extra_controls.csv`,
+`output/R5_cluster_firm_id.csv`, `output/R5_cluster_industry.csv`,
+`output/R6_winsorized_results.csv`, `output/R7_excluding_soe_results.csv`,
+`output/T1_continuous_did_results.csv`,
+`output/T2_size_heterogeneity_results.csv`,
+`output/T3_managerial_capability_interaction.csv`, and
+`output/T4_industry_year_fe_results.csv`.
+
+\subsection{Stability of the Main Conclusion}
+Across the reported outcome, control-set, winsorization, sample-exclusion,
+treatment-measurement, clustering, and industry-by-year fixed-effect specifications,
+the estimated digital-transformation effect remains positive and statistically
+significant at the five-percent level. The placebo result and the managerial-capability
+interaction require qualification: R2 is classified as a warning because the
+permutation $p$-value is $0.001996$, and T3 is classified as a warning because the
+interaction $p$-value is $0.532185$. Accordingly, the evidence supports statistical
+stability in the simulated design, but not a claim that every identification or
+mechanism threat has been eliminated.
+
+\section{Limitations}
+
+First, the dataset is a synthetic firm panel designed for workflow demonstration.
+Its estimates cannot be treated as evidence about real firms, real policies, or
+real-world causal effects.
+
+Second, the pre-treatment joint test does not reject zero pre-treatment coefficients,
+but this result cannot prove parallel trends or exclude all time-varying confounding.
+The placebo exercise evaluates a random-assignment explanation only and cannot by
+itself establish DID identification. The available checks also do not directly test
+spillovers, supply-chain transmission, general-equilibrium effects, reverse
+causality, or all firm-level concurrent policies and omitted variables.
+
+Third, inference under industry clustering should be interpreted cautiously because
+the industry-cluster specification contains only four clusters. Excluding state-owned
+enterprises addresses one sample-composition concern but does not rule out other
+selection, attrition, entry, exit, or extrapolation problems. The continuous treatment
+measure also remains subject to measurement-error and treatment-timing concerns.
+
+Fourth, the size-group estimates are descriptive because the available output does
+not report a formal between-group coefficient test. The managerial-capability
+interaction is positive but statistically insignificant, so the results do not
+establish a complementarity mechanism. These limitations constrain the interpretation
+of the estimated association and should be retained in the conclusion.
+
+\section{Conclusion}
+
+In the simulated firm panel and under the reported model specifications, digital
+transformation is associated with a positive and statistically significant change in
+log productivity. The direction and five-percent significance level are stable across
+several observed outcome, control, sample, clustering, treatment-measurement, and
+fixed-effect specifications. However, the placebo and managerial-capability results
+are warnings rather than uniformly supportive evidence, and the available checks do
+not eliminate all threats to causal interpretation. The findings should therefore be
+presented as a reproducible synthetic workflow result, not as a confirmed causal
+claim about real-world digital transformation.
 
 \section{Reproducibility Note}
 
