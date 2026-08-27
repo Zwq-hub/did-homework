@@ -1,0 +1,43 @@
+* 6a6e17b fix(e‑iter): final tweak agent file
+* d73e4fa docs(e‑iter): final audit‑log for task‑e‑iterate
+* 5dbc242 docs(e‑iter): finalize iteration_reflection.md, compare v1 v2 output
+* 735fabb docs(e‑iter): finalize iteration_reflection.md, compare v1 v2 output
+* 15eb994 feat(e‑iter): save iteration round‑2 output after skill&agent revision
+* b8a44a3 fix(e‑iter): agent v2 add empty‑csv check、p‑value overflow mark、writing‑example requirement
+* 9bb8e84 fix(e‑iter): skill v2 add group sample check & causal‑statement boundary check
+* e4957f4 feat(e‑iter): save iteration round‑1 raw baseline output (skill & agent v1)
+* 9be7031 feat: keep R2‑skill.md prompt file
+*   cb7221a merge task-d-paper: resolve conflict, take task‑d‑paper branch paper files
+|\  
+| * 4286592 feat(task-d): paper revise task prompt saved to project
+| * 7281c60 feat(task-d): finish paper revision; compile main.pdf; update audit-log
+| * d73c36d feat(task-d): paper revise task prompt saved to project
+* | 52942f2 docs: complete audit-log for task-d-paper
+|/  
+* 497bf85 feat(task-c): finalize eval‑did‑robustness agent definition
+* 97e2d8b feat(task-c): run eval‑did‑robustness agent; generate eval_robustness_report.md; update audit‑log
+* 07804f9 feat(task-c): run eval‑did‑robustness agent; generate eval_robustness_report.md; update audit‑log
+* b826906 feat(task-c): create eval-did-robustness agent; implement six‑step evaluation workflow
+* 12e4ca3 feat(task-b): audit-log; compare raw-prompt vs skill based on real R2 outputs
+* 269244f feat(task-b): initial robustness‑check skill; six‑module, no hard‑coded variables; add migration section
+* 355097e feat(task-b): initial robustness‑check skill; six‑module, no hard‑coded variables; add migration section
+* b7d7373 feat(task-b): complete skill vs raw prompt audit record
+* 6a3258c feat(task-b): initial version of robustness‑check skill, six‑module structure, no hard‑coded variables
+* 32d5ed8 feat(task-a): finish T2 robustness test, fill md results
+* de35bcd feat(task-a): generate robustness_summary.md follow assignment 2.6 format
+* da37270 feat(task-a): finish R1 robustness test, fill md results
+* 3a8d92c feat(task-a): finish T4 robustness test, fill md results
+* b4fbb7d feat(task-a): finish T3 robustness test, fill md results
+* 16f3b8f feat(task-a): finish T2 robustness test, fill md results
+* f0adae2 feat(task-a): finish T1 robustness test, fill md results
+* 6fc35fb feat(task-a): finish R7 robustness test, fill md results
+* 33535e3 feat(task-a): finish R6 robustness test, fill md results
+* 72893fd feat(task-a): finish R5 robustness test, fill md results
+* 8ac6764 feat(task-a): finish R4 robustness test, fill md results
+* 3f9ba6b feat(task-a): finish R3 robustness test, fill md results
+* 301955e feat(task-a): finish R2 robustness test, fill md results
+* 2819fcc feat(task-a): finish R1 event study pre-trend test, fill md results, export csv/png
+* af0ccb5 feat(task-a): 补全全部11份稳健性prompt模板(R1‑R7,T1‑T4)
+* 73642cb feat(task-a): 新建estimand.md，R1.md模板，robustness_summary.md汇总表
+* 311f11c A任务：完成提示词与初步报告
+* 6ab22e2 feat:课堂作业初始化，复制demo‑project模板
