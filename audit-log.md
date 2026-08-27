@@ -74,3 +74,24 @@ Skill 版本把这些要求制度化为可重复的工作步骤、固定检查�
   2. 检查main.tex文档：包含完整稳健性检验小节、研究局限性段落、合成模拟数据集免责声明；
   3. 通过latexmk编译，成功生成paper/main.pdf输出文件；
   4. 逐条检查revision_suggestions.md，每一条修改建议都可以溯源output目录下对应的回归csv、评估报告md文件。
+   
+## task‑e‑iterate：两轮迭代任务审计
+- 任务：针对Skill、Agent完成两轮迭代；提升可信度、可迁移性、可审计性；产出迭代反思文档
+- 第一轮输出commit hash：e4957f4
+- 修订Skill&Agent commit hash：b8a44a3
+- 第二轮输出commit hash：15eb994
+- git commit id(迭代反思文档): 735fabb
+
+- 接受输出：
+  1. 第一轮基线输出 placebo_iter_v1、eval_robustness_report_v1.md
+  2. 第二轮修订后输出 placebo_iter_v2、eval_robustness_report_v2.md
+  3. output/iteration_reflection.md 完整迭代反思记录
+
+- 手动拒绝/修改输出：
+  第一轮v1报告数字计算全部正确，但存在风险标记力度不足、论文改写建议抽象的问题；本次迭代**修改Skill、Agent制度本体规则实现改进，而不是直接人工修改报告文本**；注意：分组告警、空csv检测分支受当前合成数据集条件限制未触发，记录在迭代反思文档。
+
+- 验证方式：
+  1. 通过`git diff`审查Skill、Agent全部变更记录；
+  2. 对比v1与v2输出，验证改进生效：R5升级警示并标记p值溢出、输出可复制写作措辞示例、残余威胁证据分层；
+  3. iteration_reflection.md完整记录两轮问题、修订动作、git证据、一般适用性论证；如实记录部分边界分支受数据集限制未触发；
+  4. Skill包含“如何迁移”章节，证明具备一般适用性。
