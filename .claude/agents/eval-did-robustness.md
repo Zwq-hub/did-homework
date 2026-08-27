@@ -1,7 +1,6 @@
 ---
 name: eval-did-robustness
 description: "综合评估 DID 主结果与全部稳健性检验；仅输出评估、识别威胁分析、主题解读和论文写作建议。"
-model: 'Claude Haiku 4.5 (copilot)'
 target: vscode
 user-invocable: true
 disable-model-invocation: true
