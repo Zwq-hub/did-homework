@@ -1,0 +1,2 @@
+n_simulations,random_seed,placebo_mean,placebo_std,real_estimate,real_std_error,real_p_value,real_percentile_in_placebo_distribution,two_sided_permutation_p_value
+500,20260822,-5.1549129443455484e-05,0.008009346236991604,0.12091953763494445,0.0047250064847687125,1.9017439678794813e-144,100.0,0.001996007984031936
